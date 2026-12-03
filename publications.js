@@ -180,14 +180,6 @@ const PUBLICATIONS = [
   },
   {
     "year": 2024,
-    "authors": "Chytrá H., Borovyk D., Krejčová M., Kadaš D., Kizek K., Večerík Z., Chytrý K.",
-    "title": "Méně kosení, méně diverzity: vliv frekvence kosení na vegetaci suchých trávníků na jižní Moravě [Less mowing, less diversity: the effect of mowing frequency on vegetation of dry grasslands in southern Moravia]",
-    "journal": "Příroda",
-    "details": "44: 87–104",
-    "doi": ""
-  },
-  {
-    "year": 2024,
     "authors": "Sedláček J., Vavrouchová H., Chytrý K., Ulrich O., Oppeltová P., Geršl M., Kohoutková K., Klepárník R., Kučera P., Vlček V., Šimečková J., Žallmannová E.",
     "title": "Spatially Explicit Model for Assessing the Impacts of Groundwater Protection Measures in the Vicinity of the Hranice Abyss",
     "journal": "Land",
