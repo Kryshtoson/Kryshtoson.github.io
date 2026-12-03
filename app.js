@@ -38,7 +38,7 @@ function item(d) {
   const meta = el("p", "meta");
   meta.append(el("em", "", d.journal), d.details ? " " + d.details : "");
   const tags = el("p", "tags");
-  if (d.doi) tags.append(link("tag", "DOI " + d.doi, "https://doi.org/" + d.doi));
+  if (d.doi) tags.append(link("tag", "doi:" + d.doi, "https://doi.org/" + d.doi));
   if (d.correction) tags.append(link("tag alt", "Correction", "https://doi.org/" + d.correction));
   if (d.code) tags.append(link("tag alt", "Code", d.code));
   li.append(meta, tags);
