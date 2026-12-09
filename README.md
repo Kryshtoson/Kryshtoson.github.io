@@ -7,6 +7,7 @@ Static site for GitHub Pages: https://kryshtoson.github.io
 - `publications.js` – the publication data (edit this to add a paper)
 - `style.css` – colours and layout
 - `photo.jpg` – profile picture
+- `outreach.js` – list of media items for the Outreach page (`outreach.html`, `outreach-app.js`)
 - `photos.js`, `photos/` – gallery pictures and their list
 - `gallery.js` – gallery arrows
 
