@@ -18,7 +18,7 @@ const picture = d => {
 };
 
 const card = d => {
-  const media = el("div", "media");
+  const media = el("div", d.fit === "contain" ? "media contain" : "media");
   const src = picture(d);
   const fallback = () => { media.textContent = ""; media.classList.add("none"); media.append(el("span", "", d.outlet)); };
   if (src) {
