@@ -117,3 +117,4 @@ html[data-lang="cs"] .en, html[data-lang="en"] .cs { display:none !important; }
 .linkish:hover { text-decoration:underline; }
 @media (max-width:620px) { .news-list li { flex-direction:column; gap:0; } .news-list .when { flex:none; } }
 @media (min-width:701px) { .home .gallery { margin-left:-280px; } }
+@media (max-width:520px) { .top nav { flex-wrap:wrap; gap:0 2px; } .top nav a { padding:8px 6px; } .top nav .lang { margin-left:4px; } }
