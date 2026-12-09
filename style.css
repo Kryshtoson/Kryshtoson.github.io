@@ -110,11 +110,7 @@ html[data-lang="cs"] .en, html[data-lang="en"] .cs { display:none !important; }
 .projects .body { flex:1; min-width:0; }
 @media (max-width:620px) { .projects li.with-pic { flex-direction:column; } .projects .pic { flex:none; width:100%; } }
 .news h2 { font-size:1.25rem; margin:36px 0 12px; }
-.news-list { list-style:none; margin:0; padding:0; }
-.news-list li { display:flex; gap:14px; padding:10px 14px; margin-bottom:8px; font-size:14px; }
-.news-list .when { flex:0 0 118px; color:var(--muted); font-size:13px; }
 .linkish { background:none; border:0; padding:2px 0 0; color:var(--accent); font:inherit; font-size:13px; cursor:pointer; }
 .linkish:hover { text-decoration:underline; }
-@media (max-width:620px) { .news-list li { flex-direction:column; gap:0; } .news-list .when { flex:none; } }
-@media (min-width:701px) { .home .gallery { margin-left:-280px; } }
+@media (min-width:701px) { .home .news { margin-left:-280px; } }
 @media (max-width:520px) { .top nav { flex-wrap:wrap; gap:0 2px; } .top nav a { padding:8px 6px; } .top nav .lang { margin-left:4px; } }
