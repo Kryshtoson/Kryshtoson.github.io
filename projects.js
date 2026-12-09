@@ -110,4 +110,19 @@ const PROJECTS = [
     },
     links: [],
   },
+  {
+    who: { en: "bachelor's and master's thesis, Masaryk University", cs: "bakalářská a diplomová práce, Masarykova univerzita" },
+    title: { en: "Lesostep: forest-steppe in Central Europe", cs: "Lesostep: lesostep ve střední Evropě" },
+    text: {
+      en: "Exposure-related forest-steppe, a mosaic of forest and steppe grassland on slopes of different aspect. Three research papers from 2022 came out of it.",
+      cs: "Expoziční lesostep, mozaika lesa a stepních trávníků na svazích různé orientace. Vzešly z ní tři odborné články z roku 2022.",
+    },
+    links: [
+      { en: "Bachelor's thesis", cs: "Bakalářská práce", url: "https://is.muni.cz/th/tq01u/" },
+      { en: "Master's thesis", cs: "Diplomová práce", url: "https://theses.cz/id/bv9bh0/?lang=en" },
+      { en: "Chytrý et al. 2022 (Preslia)", cs: "Chytrý et al. 2022 (Preslia)", url: "https://doi.org/10.23855/preslia.2022.215" },
+      { en: "Chytrý et al. 2022 (J Veg Sci)", cs: "Chytrý et al. 2022 (J Veg Sci)", url: "https://doi.org/10.1111/jvs.13149" },
+      { en: "Chytrý et al. 2022 (J Biogeogr)", cs: "Chytrý et al. 2022 (J Biogeogr)", url: "https://doi.org/10.1111/jbi.14364" },
+    ],
+  },
 ];
