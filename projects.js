@@ -111,6 +111,7 @@ const PROJECTS = [
     links: [],
   },
   {
+    image: "img/proj-lesostep.jpg", pos: "45% 50%",
     who: { en: "bachelor's and master's thesis, Masaryk University", cs: "bakalářská a diplomová práce, Masarykova univerzita" },
     title: { en: "Lesostep: forest-steppe in Central Europe", cs: "Lesostep ve střední Evropě" },
     text: {
