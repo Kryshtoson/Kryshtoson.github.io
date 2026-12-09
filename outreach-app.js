@@ -46,11 +46,7 @@ const render = () => {
     .filter(d => (!state.topic || (d.topics || []).includes(state.topic)) && (!state.type || d.type === state.type))
     .sort((a, b) => b.date.localeCompare(a.date));
   list.textContent = "";
-  const years = [...new Set(items.map(d => d.date.slice(0, 4)))];
-  years.forEach(y => {
-    const inYear = items.filter(d => d.date.startsWith(y));
-    list.append(el("section", "group", el("h2", "", y, el("span", "count", String(inYear.length))), el("ul", "grid", ...inYear.map(card))));
-  });
+  if (items.length) list.append(el("ul", "grid", ...items.map(card)));
   if (!items.length) list.append(el("p", "intro-text", "Nothing here yet."));
   document.getElementById("count").textContent = items.length + (items.length === 1 ? " item" : " items");
   topicBar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.key === (state.topic || ""))));

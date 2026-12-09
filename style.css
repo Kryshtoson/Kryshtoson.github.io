@@ -84,7 +84,7 @@ main { padding-bottom:70px; }
 .tags .type { color:var(--green); font-weight:600; }
 .tags:empty { display:none; }
 .empty { grid-column:1 / -1; border:0 !important; color:var(--muted); }
-.group { margin-top:32px; }
+#list .grid { margin-top:16px; }
 .group h2 { display:flex; align-items:center; gap:8px; margin:0; padding-bottom:8px; border-bottom:1px solid var(--line); font-size:1.25rem; }
 .count { padding:0 7px; border-radius:999px; background:var(--subtle); color:var(--muted); font-size:12px; font-weight:600; line-height:20px; }
 .group .grid { margin-top:16px; }
