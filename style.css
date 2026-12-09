@@ -116,3 +116,4 @@ html[data-lang="cs"] .en, html[data-lang="en"] .cs { display:none !important; }
 .linkish { background:none; border:0; padding:2px 0 0; color:var(--accent); font:inherit; font-size:13px; cursor:pointer; }
 .linkish:hover { text-decoration:underline; }
 @media (max-width:620px) { .news-list li { flex-direction:column; gap:0; } .news-list .when { flex:none; } }
+@media (min-width:701px) { .home .gallery { margin-left:-280px; } }
