@@ -1,7 +1,8 @@
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
-const SHOW = 6;
+const SHOW = 8;
 let expanded = false;
 
+const say = v => (typeof v === "string" ? v : v[I18N.lang]);
 const when = d => { const [y, m, day] = d.split("-").map(Number); return I18N.t("date", y, m, day); };
 const picture = n => {
   const yt = (n.url || "").match(/youtube\.com\/watch\?v=([\w-]{11})/);
@@ -9,9 +10,12 @@ const picture = n => {
 };
 
 const card = n => {
-  const text = n.text[I18N.lang];
-  let title = text;
-  if (n.url) { title = el("a", "", text); title.href = n.url; if (/^https?:/.test(n.url)) { title.target = "_blank"; title.rel = "noopener"; } }
+  const title = say(n.title);
+  let head = el("span", "", title);
+  if (n.url) {
+    head = el("a", "", title, el("span", "ext", " \u2197"));
+    head.href = n.url; head.target = "_blank"; head.rel = "noopener";
+  }
   const src = picture(n);
   const media = el("div", n.fit === "contain" ? "media contain" : "media");
   if (src) {
@@ -19,14 +23,14 @@ const card = n => {
     img.onerror = () => media.remove();
     media.append(img);
   }
-  return el("li", "", src ? media : "", el("div", "body", el("p", "meta", when(n.date)), el("h3", "", title)));
+  return el("li", "", src ? media : "", el("p", "when", when(n.date) + (n.outlet ? " \u00b7 " + n.outlet : "")), el("h3", "", head), el("p", "text", say(n.text)));
 };
 
 const box = document.getElementById("news");
 const render = () => {
   box.textContent = "";
   const shown = expanded ? NEWS : NEWS.slice(0, SHOW);
-  box.append(el("h2", "", I18N.t("news.title")), el("ul", "grid", ...shown.map(card)));
+  box.append(el("h2", "", I18N.t("news.title")), el("ul", "news-grid", ...shown.map(card)));
   if (NEWS.length > SHOW) {
     const b = el("button", "linkish", I18N.t(expanded ? "news.fewer" : "news.more"));
     b.type = "button";
