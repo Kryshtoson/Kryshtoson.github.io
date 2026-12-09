@@ -10,7 +10,11 @@ const project = p => {
     if (/^https?:/.test(l.url)) { a.target = "_blank"; a.rel = "noopener"; }
     tags.append(a);
   });
-  return el("li", "", el("h3", "", say(p.title)), meta ? el("p", "meta", meta) : "", el("p", "text", say(p.text)), tags.children.length ? tags : "");
+  const body = el("div", "body", el("h3", "", say(p.title)), meta ? el("p", "meta", meta) : "", el("p", "text", say(p.text)), tags.children.length ? tags : "");
+  if (!p.image) return el("li", "", body);
+  const img = el("img"); img.src = p.image; img.alt = ""; img.loading = "lazy";
+  if (p.pos) img.style.objectPosition = p.pos;
+  return el("li", "with-pic", el("div", "pic", img), body);
 };
 
 const list = document.getElementById("list");

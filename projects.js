@@ -1,8 +1,10 @@
 // To add a project, copy one block, paste it where it belongs (the page keeps this order) and edit it.
+// image: picture in img/ shown on the left, pos: which part of it stays visible when it is cropped (CSS object-position).
 // kind: "erc" | "acrp" | "gacr" | "own" (colored label), or leave it out. years: text shown first in the grey line (optional).
 // who: who runs it / who funds it (optional). links: [{ en, cs, url }]. Every text is { en, cs }.
 const PROJECTS = [
   {
+    image: "img/proj-microclim.jpg", pos: "50% 50%",
     kind: "erc",
     years: { en: "2021–2025", cs: "2021–2025" },
     who: { en: "ERC Advanced Grant, PI Stefan Dullinger", cs: "ERC Advanced Grant, řešitel Stefan Dullinger" },
@@ -14,6 +16,7 @@ const PROJECTS = [
     links: [{ en: "Project website", cs: "Web projektu", url: "https://www.mountainresearch.at/microclim/" }],
   },
   {
+    image: "img/proj-refine-alps.jpg", pos: "50% 40%",
     kind: "acrp",
     years: { en: "2025–2028", cs: "2025–2028" },
     who: { en: "Austrian Climate Research Programme, PI Stefan Dullinger", cs: "Austrian Climate Research Programme, řešitel Stefan Dullinger" },
@@ -25,6 +28,7 @@ const PROJECTS = [
     links: [{ en: "Project page", cs: "Stránka projektu", url: "https://bdc.univie.ac.at/research/current-projects/refine-alps/" }],
   },
   {
+    image: "img/proj-trtina.jpg", pos: "30% 55%",
     kind: "own",
     years: { en: "2019–2026", cs: "2019–2026" },
     who: { en: "independent work for the Nature Conservation Agency of the Czech Republic (AOPK ČR)", cs: "samostatná průběžná práce pro Agenturu ochrany přírody a krajiny ČR (AOPK ČR)" },
@@ -39,6 +43,7 @@ const PROJECTS = [
     ],
   },
   {
+    image: "img/proj-ziva-dyje.jpg", pos: "50% 50%",
     kind: "own",
     who: { en: "independent initiative", cs: "nezávislá iniciativa" },
     title: { en: "Živá Dyje", cs: "Živá Dyje" },
@@ -54,15 +59,17 @@ const PROJECTS = [
   {
     title: { en: "Fevín and Fenomor: phenological mapping of dry grasslands", cs: "Fevín a Fenomor: fenologické mapování suchých trávníků" },
     text: {
-      en: "Phenological mapping of dry grasslands on Děvín and in the wider Pálava area. Related outputs: two papers with Felicia Fischer and the diploma thesis of Branislav Kopčan on climate change in dry grasslands.",
-      cs: "Fenologické mapování suchých trávníků na Děvíně a v širším okolí Pálavy. Související výstupy: dva články s Felicií Fischer a diplomová práce Branislava Kopčana o klimatické změně v suchých trávnících.",
+      en: "Phenological mapping of dry grasslands on Děvín and in the wider Pálava area. Related outputs: two papers with Felicia Fischer and the diploma thesis of Branislav Kopčan on climate change in dry grasslands, which I supervised.",
+      cs: "Fenologické mapování suchých trávníků na Děvíně a v širším okolí Pálavy. Související výstupy: dva články s Felicií Fischer a diplomová práce Branislava Kopčana o klimatické změně v suchých trávnících, kterou jsem vedl.",
     },
     links: [
+      { en: "Kopčan: diploma thesis (supervisor)", cs: "Kopčan: diplomová práce (vedoucí)", url: "https://is.muni.cz/th/vzuog/" },
       { en: "Fischer et al. 2023", cs: "Fischer et al. 2023", url: "https://doi.org/10.1111/jvs.13182" },
       { en: "Fischer et al. 2020", cs: "Fischer et al. 2020", url: "https://doi.org/10.1111/jvs.12895" },
     ],
   },
   {
+    image: "img/proj-hemiparasites.jpg", pos: "50% 22%",
     kind: "gacr",
     years: { en: "2021–2024", cs: "2021–2024" },
     who: { en: "Czech Science Foundation (GA21-22488S), PI Jakub Těšitel, with Kateřina Knotková", cs: "GAČR (GA21-22488S), řešitel Jakub Těšitel, s Kateřinou Knotkovou" },
@@ -88,6 +95,7 @@ const PROJECTS = [
     links: [],
   },
   {
+    image: "img/proj-hotspots.jpg", pos: "50% 60%",
     kind: "gacr",
     years: { en: "2025–2027", cs: "2025–2027" },
     who: { en: "Czech Science Foundation (GA25-15235S), PI Milan Chytrý", cs: "GAČR (GA25-15235S), řešitel Milan Chytrý" },
