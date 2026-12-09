@@ -85,6 +85,7 @@ const PROJECTS = [
     ],
   },
   {
+    image: "img/proj-legumes.jpg", pos: "50% 70%",
     kind: "gacr",
     years: { en: "ongoing", cs: "probíhá" },
     who: { en: "Czech Science Foundation, PI Jakub Těšitel, with Nina Fahs", cs: "GAČR, řešitel Jakub Těšitel, s Ninou Fahs" },
