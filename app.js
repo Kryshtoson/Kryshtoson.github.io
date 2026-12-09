@@ -16,7 +16,7 @@ function authorsNode(str) {
       p.append(all[i] === ME ? el("strong", "", all[i]) : all[i]);
     });
     if (all.length > 12) {
-      const b = el("button", "more", full ? "show fewer" : "all " + all.length + " authors");
+      const b = el("button", "more", full ? I18N.t("pub.fewer") : I18N.t("pub.all", all.length));
       b.type = "button"; b.onclick = () => draw(!full); p.append(" ", b);
     }
   };
@@ -39,8 +39,8 @@ function item(d) {
   meta.append(el("em", "", d.journal), d.details ? " " + d.details : "");
   const tags = el("p", "tags");
   if (d.doi) tags.append(link("tag", "doi:" + d.doi, "https://doi.org/" + d.doi));
-  if (d.correction) tags.append(link("tag alt", "Correction", "https://doi.org/" + d.correction));
-  if (d.code) tags.append(link("tag alt", "Code", d.code));
+  if (d.correction) tags.append(link("tag alt", I18N.t("pub.correction"), "https://doi.org/" + d.correction));
+  if (d.code) tags.append(link("tag alt", I18N.t("pub.code"), d.code));
   li.append(meta, tags);
   if (d.note) li.append(el("p", "note", d.note));
   return li;
@@ -62,10 +62,11 @@ function render() {
     hits.filter(d => d.year === y).forEach(d => ul.append(item(d)));
     s.append(el("h2", "", y), ul); list.append(s);
   });
-  if (!hits.length) list.append(el("p", "", "No publications match."));
-  document.getElementById("count").textContent = hits.length + " of " + PUBLICATIONS.length;
+  if (!hits.length) list.append(el("p", "", I18N.t("pub.none")));
+  document.getElementById("count").textContent = I18N.t("pub.count", hits.length, PUBLICATIONS.length);
 }
 document.getElementById("q").addEventListener("input", render);
 document.getElementById("first").addEventListener("change", render);
+I18N.onChange(render);
 render();
 if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

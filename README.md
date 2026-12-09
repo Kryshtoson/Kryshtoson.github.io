@@ -5,9 +5,10 @@ Static site for GitHub Pages: https://kryshtoson.github.io
 - `index.html` – landing page
 - `publications.html` – publication list
 - `publications.js` – the publication data (edit this to add a paper)
+- `i18n.js` – the EN / CZ switch: dictionary for script-built text; page text is written twice in the HTML (`class="en"` / `class="cs"`)
 - `style.css` – colours and layout
 - `photo.jpg` – profile picture
-- `outreach.js` – list of media items for the Outreach page (`outreach.html`, `outreach-app.js`)
+- `outreach.js` – list of media items for the Outreach page (`outreach.html`, `outreach-app.js`); each item has `text` (EN) and `textCs` (CZ)
 - `photos.js`, `photos/` – gallery pictures and their list
 - `gallery.js` – gallery arrows
 

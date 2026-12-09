@@ -89,3 +89,12 @@ main { padding-bottom:70px; }
 .count { padding:0 7px; border-radius:999px; background:var(--subtle); color:var(--muted); font-size:12px; font-weight:600; line-height:20px; }
 .group .grid { margin-top:16px; }
 .media.contain img { object-fit:contain; }
+
+/* language switch: page text is written twice (.en / .cs) and the one not in use is hidden */
+html[data-lang="cs"] .en, html[data-lang="en"] .cs { display:none !important; }
+.top nav .lang { display:inline-flex; margin-left:6px; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.lang button { padding:3px 9px; border:0; background:transparent; color:var(--muted); font:600 12px/1.5 inherit; font-family:inherit; cursor:pointer; }
+.lang button + button { border-left:1px solid var(--line); }
+.lang button:hover { background:var(--subtle); color:var(--ink); }
+.lang button[aria-pressed="true"] { background:var(--subtle); color:var(--ink); }
+.lang button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
