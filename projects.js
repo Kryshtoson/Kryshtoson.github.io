@@ -57,6 +57,7 @@ const PROJECTS = [
     ],
   },
   {
+    image: "img/proj-fevin.jpg", pos: "50% 55%",
     title: { en: "Fevín and Fenomor: phenological mapping of dry grasslands", cs: "Fevín a Fenomor: fenologické mapování suchých trávníků" },
     text: {
       en: "Phenological mapping of dry grasslands on Děvín and in the wider Pálava area. Related outputs: two papers with Felicia Fischer and the diploma thesis of Branislav Kopčan on climate change in dry grasslands, which I supervised.",
