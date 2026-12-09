@@ -29,35 +29,48 @@ const card = d => {
   if (d.url) { title = el("a", "", d.title); title.href = d.url; title.target = "_blank"; title.rel = "noopener"; }
   else title = el("span", "", d.title);
   if (d.lang && d.lang !== "en") title.lang = d.lang;
-  const tags = el("p", "tags", ...(d.topics || []).map(t => el("span", "", "#" + (TOPICS.find(x => x[0] === t) || [, t])[1].replace(/ /g, "-"))));
-  const meta = el("p", "meta", d.outlet + " · " + when(d.date));
+  const typeLabel = (TYPES.find(x => x[0] === d.type) || [, ""])[1];
+  const tags = el("p", "tags", ...(typeLabel ? [el("span", "type", typeLabel)] : []), ...(d.topics || []).map(t => el("span", "", tagOf(TOPICS.find(x => x[0] === t) || [t, t]))));
+  const meta = el("p", "meta", /^\d{4}$/.test(d.date) && d.outlet.includes(d.date) ? d.outlet : d.outlet + " · " + when(d.date));
   return el("li", "", media, el("div", "body", meta, el("h3", "", title), el("p", "text", d.text), tags));
 };
 
-const bar = document.getElementById("filters");
-const root = document.getElementById("groups");
-let active = null;
+const topicBar = document.getElementById("topics");
+const typeBar = document.getElementById("types");
+const state = { topic: null, type: null };
+const list = document.getElementById("list");
+const tagOf = t => "#" + t[1].replace(/ /g, "-");
 
 const render = () => {
-  root.textContent = "";
-  TYPES.forEach(([type, label]) => {
-    const items = OUTREACH
-      .filter(d => d.type === type && (!active || (d.topics || []).includes(active)))
-      .sort((a, b) => b.date.localeCompare(a.date));
-    if (!items.length) return;
-    const ul = el("ul", "grid", ...items.map(card));
-    root.append(el("section", "group", el("h2", "", label, el("span", "count", String(items.length))), ul));
+  const items = OUTREACH
+    .filter(d => (!state.topic || (d.topics || []).includes(state.topic)) && (!state.type || d.type === state.type))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  list.textContent = "";
+  const years = [...new Set(items.map(d => d.date.slice(0, 4)))];
+  years.forEach(y => {
+    const inYear = items.filter(d => d.date.startsWith(y));
+    list.append(el("section", "group", el("h2", "", y, el("span", "count", String(inYear.length))), el("ul", "grid", ...inYear.map(card))));
   });
-  if (!root.children.length) root.append(el("p", "intro-text", "Nothing here yet."));
-  bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.topic === (active || ""))));
+  if (!items.length) list.append(el("p", "intro-text", "Nothing here yet."));
+  document.getElementById("count").textContent = items.length + (items.length === 1 ? " item" : " items");
+  topicBar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.key === (state.topic || ""))));
+  typeBar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.key === (state.type || ""))));
+  const h = [state.topic, state.type].filter(Boolean).join("+");
+  history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
 };
 
-[["", "all"], ...TOPICS].forEach(([key, label]) => {
-  const b = el("button", "", key ? "#" + label.replace(/ /g, "-") : "All");
-  b.type = "button"; b.dataset.topic = key;
-  b.onclick = () => { active = key || null; history.replaceState(null, "", key ? "#" + key : location.pathname); render(); };
-  bar.append(b);
+const chips = (bar, rows, key, labelOf) => {
+  [["", "All"], ...rows].forEach(r => {
+    const b = el("button", "", r[0] ? labelOf(r) : "All");
+    b.type = "button"; b.dataset.key = r[0];
+    b.onclick = () => { state[key] = r[0] || null; render(); };
+    bar.append(b);
+  });
+};
+chips(topicBar, TOPICS, "topic", tagOf);
+chips(typeBar, TYPES, "type", r => r[1]);
+location.hash.slice(1).split("+").forEach(k => {
+  if (TOPICS.some(t => t[0] === k)) state.topic = k;
+  if (TYPES.some(t => t[0] === k)) state.type = k;
 });
-const fromHash = location.hash.slice(1);
-if (TOPICS.some(t => t[0] === fromHash)) active = fromHash;
 render();
