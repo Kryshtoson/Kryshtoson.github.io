@@ -8,6 +8,7 @@ Static site for GitHub Pages: https://kryshtoson.github.io
 - `i18n.js` – the EN / CZ switch: dictionary for script-built text; page text is written twice in the HTML (`class="en"` / `class="cs"`)
 - `style.css` – colours and layout
 - `photo.jpg` – profile picture
+- `projects.js` – the list of projects (`projects.html`, `projects-app.js`); each text is given in EN and CZ
 - `outreach.js` – list of media items for the Outreach page (`outreach.html`, `outreach-app.js`); each item has `text` (EN) and `textCs` (CZ)
 - `photos.js`, `photos/` – gallery pictures and their list
 - `gallery.js` – gallery arrows
