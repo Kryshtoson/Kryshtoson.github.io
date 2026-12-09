@@ -126,3 +126,4 @@ html[data-lang="cs"] .en, html[data-lang="en"] .cs { display:none !important; }
 .news-grid .text { margin:0; font-size:13px; line-height:1.45; color:var(--ink); }
 @media (max-width:900px) { .news-grid { grid-template-columns:repeat(3,1fr); } }
 @media (max-width:620px) { .news-grid { grid-template-columns:repeat(2,1fr); gap:24px 14px; } }
+.news-grid .media.none { background:var(--subtle); border:1px solid var(--line); color:var(--muted); font-size:13px; }

@@ -18,12 +18,13 @@ const card = n => {
   }
   const src = picture(n);
   const media = el("div", n.fit === "contain" ? "media contain" : "media");
+  const plain = () => { media.textContent = ""; media.classList.add("none"); media.append(el("span", "", n.outlet || "")); };
   if (src) {
     const img = el("img"); img.src = src; img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
-    img.onerror = () => media.remove();
+    img.onerror = plain;
     media.append(img);
-  }
-  return el("li", "", src ? media : "", el("p", "when", when(n.date) + (n.outlet ? " \u00b7 " + n.outlet : "")), el("h3", "", head), el("p", "text", say(n.text)));
+  } else plain();
+  return el("li", "", media, el("p", "when", when(n.date) + (n.outlet ? " \u00b7 " + n.outlet : "")), el("h3", "", head), el("p", "text", say(n.text)));
 };
 
 const box = document.getElementById("news");
