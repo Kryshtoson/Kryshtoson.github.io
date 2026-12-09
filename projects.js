@@ -25,13 +25,13 @@ const PROJECTS = [
       en: "Models of about 100 alpine plant species at a resolution of 1 m², compared with coarser 100 m models, to test whether accounting for microclimate changes the predicted loss of habitat. Run by the University of Vienna with the Austrian Academy of Sciences (GLORIA) and the University of Innsbruck.",
       cs: "Modely zhruba 100 druhů alpínských rostlin v rozlišení 1 m², srovnané s hrubšími modely o rozlišení 100 m, ukazují, zda zohlednění mikroklimatu mění předpovídanou ztrátu stanovišť. Projekt vedou Vídeňská univerzita spolu s Rakouskou akademií věd (GLORIA) a Univerzitou v Innsbrucku.",
     },
-    links: [{ en: "Project page", cs: "Stránka projektu", url: "https://bdc.univie.ac.at/research/current-projects/refine-alps/" }],
+    links: [],
   },
   {
     image: "img/proj-trtina.jpg", pos: "30% 55%",
     kind: "own",
     years: { en: "2019–2026", cs: "2019–2026" },
-    who: { en: "independent work for the Nature Conservation Agency of the Czech Republic (AOPK ČR)", cs: "samostatná průběžná práce pro Agenturu ochrany přírody a krajiny ČR (AOPK ČR)" },
+    who: { en: "independent work for the Nature Conservation Agency of the Czech Republic (AOPK ČR), with Veronika Kalníková", cs: "samostatná průběžná práce pro Agenturu ochrany přírody a krajiny ČR (AOPK ČR), s Veronikou Kalníkovou" },
     title: { en: "Reed grass Calamagrostis pseudophragmites on gravel-bed rivers of the Beskids", cs: "Třtina pobřežní (Calamagrostis pseudophragmites) na štěrkonosných řekách Beskyd" },
     text: {
       en: "Repeated surveys of the critically endangered populations along the Morávka, Ostravice and Olza rivers. The grass is an indicator of the state of our gravel-bed rivers.",
@@ -40,6 +40,7 @@ const PROJECTS = [
     links: [
       { en: "Article in Ochrana přírody", cs: "Článek v Ochraně přírody", url: "https://www.casopis.ochranaprirody.cz/vyzkum-a-dokumentace/trtina-pobrezni-v-beskydech/" },
       { en: "Article in Příroda", cs: "Článek v Přírodě", url: "https://doi.org/10.83171/kpzb-6j48" },
+      { en: "Article in Deník N", cs: "Článek v Deníku N", url: "https://denikn.cz/2011191/kdyz-rekam-nedovolime-divocit-prispivame-k-vetsim-povodnim-i-ke-ztrate-nenahraditelnych-zivych-druhu/" },
     ],
   },
   {
@@ -52,12 +53,13 @@ const PROJECTS = [
       cs: "Iniciativa, která volá po veřejné a odborné debatě o vypuštění části Novomlýnských nádrží a obnově nivy Dyje pod Pálavou. Nemá žádnou formální strukturu; zapojují se vědci, místní obyvatelé i lidé z univerzit, politiky, spolků a firem a vystupují vlastním jménem.",
     },
     links: [
-      { en: "zivadyje.cz", cs: "zivadyje.cz", url: "https://zivadyje.cz/" },
       { en: "In the media", cs: "V médiích", url: "outreach.html#rivers" },
     ],
   },
   {
     image: "img/proj-fevin.jpg", pos: "50% 55%",
+    kind: "own",
+    who: { en: "independent", cs: "nezávislý projekt" },
     title: { en: "Fevín and Fenomor: phenological mapping of dry grasslands", cs: "Fevín a Fenomor: fenologické mapování suchých trávníků" },
     text: {
       en: "Phenological mapping of dry grasslands on Děvín and in the wider Pálava area. Related outputs: two papers with Felicia Fischer and the diploma thesis of Branislav Kopčan on climate change in dry grasslands, which I supervised.",
@@ -67,6 +69,7 @@ const PROJECTS = [
       { en: "Kopčan: diploma thesis (supervisor)", cs: "Kopčan: diplomová práce (vedoucí)", url: "https://is.muni.cz/th/vzuog/" },
       { en: "Fischer et al. 2023", cs: "Fischer et al. 2023", url: "https://doi.org/10.1111/jvs.13182" },
       { en: "Fischer et al. 2020", cs: "Fischer et al. 2020", url: "https://doi.org/10.1111/jvs.12895" },
+      { en: "In the media", cs: "V médiích", url: "outreach.html#grasslands+media" },
     ],
   },
   {
