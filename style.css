@@ -127,3 +127,10 @@ html[data-lang="cs"] .en, html[data-lang="en"] .cs { display:none !important; }
 @media (max-width:900px) { .news-grid { grid-template-columns:repeat(3,1fr); } }
 @media (max-width:620px) { .news-grid { grid-template-columns:repeat(2,1fr); gap:24px 14px; } }
 .news-grid .media.none { background:var(--subtle); border:1px solid var(--line); color:var(--muted); font-size:13px; }
+.viewer h2 { font-size:1.25rem; margin:36px 0 8px; }
+.viewer p { margin:0 0 12px; max-width:62ch; }
+.viewer .btn { font:inherit; color:var(--text, inherit); background:var(--subtle); border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; }
+.viewer .btn:hover { border-color:var(--muted); }
+.viewer iframe { display:block; width:100%; height:1120px; border:1px solid var(--line); border-radius:6px; }
+@media (min-width:701px) { .home .viewer { margin-left:-280px; } }
+@media (max-width:700px) { .viewer iframe { height:1300px; } }
