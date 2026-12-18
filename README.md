@@ -10,6 +10,7 @@ Static site for GitHub Pages: https://kryshtoson.github.io
 - `photo.jpg` – profile picture
 - `projects.js` – the list of projects (`projects.html`, `projects-app.js`); each text is given in EN and CZ
 - `outreach.js` – list of media items for the Outreach page (`outreach.html`, `outreach-app.js`); each item has `text` (EN) and `textCs` (CZ)
+- `maps.html`, `maps/` – the Maps page: `maps/viewer.html` is the map viewer (embedded in `maps.html`), `maps/img/` holds the figures (3000 px WebP, named `<dataset>__<variable>.webp`)
 - `photos.js`, `photos/` – gallery pictures and their list
 - `gallery.js` – gallery arrows
 

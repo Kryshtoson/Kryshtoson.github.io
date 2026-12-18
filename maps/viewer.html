@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperature maps: compare</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; font: 13px/1.35 system-ui, "Segoe UI", sans-serif; color: #222; background: #e9e9e7; }
+  aside { width: 390px; flex: none; overflow: auto; background: #fff; border-right: 1px solid #ccc; padding: 10px; }
+  body.hidden-side aside { display: none; }
+  main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: 1px; text-align: center; }
+  th button { width: 100%; font-weight: 600; font-size: 11px; }
+  td.name { text-align: left; white-space: nowrap; padding-right: 4px; }
+  td.name button { border: 0; background: none; padding: 2px 0; text-align: left; }
+  td.name button:hover { text-decoration: underline; }
+  tr.group td { text-align: left; font-weight: 700; padding-top: 9px; border-bottom: 1px solid #ddd; }
+  button, select { font: inherit; cursor: pointer; border: 1px solid #bbb; background: #fafafa; border-radius: 4px; padding: 3px 8px; }
+  td .cell { width: 100%; height: 22px; padding: 0; }
+  .cell.on { background: #c2410c; border-color: #c2410c; color: #fff; }
+  .help { color: #666; margin-top: 10px; font-size: 12px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 8px; background: #fff; border-bottom: 1px solid #ccc; }
+  .bar .sep { width: 1px; height: 20px; background: #ddd; margin: 0 4px; }
+  #grid { flex: 1; min-height: 0; overflow: auto; display: grid; gap: 6px; padding: 6px; align-content: start; }
+  .win { display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid #bbb; border-radius: 5px; overflow: hidden; }
+  .win.over { outline: 3px solid #c2410c; }
+  .title { display: flex; gap: 4px; align-items: center; padding: 3px 6px; background: #f3f3f1; border-bottom: 1px solid #ddd; cursor: move; user-select: none; }
+  .title span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .title button { padding: 0 6px; }
+  .view { flex: 1; position: relative; overflow: hidden; cursor: grab; touch-action: none; }
+  .view.drag { cursor: grabbing; }
+  .view img { position: absolute; top: 0; left: 0; max-width: none; user-select: none; -webkit-user-drag: none; }
+  .missing { padding: 20px; color: #a00; }
+  #empty { color: #666; padding: 40px; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Choose maps</h1>
+  <table id="matrix"></table>
+  <p class="help">
+    Click a square to open or close a map. A variable name (top) opens that variable for every dataset already in use.
+    A dataset name (left) opens all its variables.<br><br>
+    Mouse wheel zooms, drag pans, double-click resets. Drag a window's title bar onto another to reorder.
+  </p>
+</aside>
+<main>
+  <div class="bar">
+    <button id="side">☰ Panel</button>
+    <label>Columns <select id="cols"><option value="0">auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label><input type="checkbox" id="sync" checked> linked zoom</label>
+    <span class="sep"></span>
+    <span>Zoom to</span>
+    <span id="areas"></span>
+    <span class="sep"></span>
+    <button id="clear">Close all</button>
+  </div>
+  <div id="grid"></div>
+</main>
+
+<script>
+// ---- edit these two lists if the figures change (file name = <dataset>__<variable>.png) ----
+const VARS = [
+  ["MAnnual",    "Annual",  "Mean annual temperature (Sep–Aug)"],
+  ["MSummer",    "Summer",  "Mean summer temperature (JJA)"],
+  ["MWinter",    "Winter",  "Mean winter temperature (DJF)"],
+  ["MinDMean10", "Oct min", "Coldest October day (daily mean)"],
+  ["GDD2",       "GDD2",    "Growing degree days (> 2 °C, to day 175)"],
+];
+const GROUPS = [
+  ["Modelled from observed weather", [["obsmod_2126", "2021–26 mean"], ["obsmod_2526", "2025–26"]]],
+  ["Climate model, 2021–26", [["mpi245_2126", "SSP2-4.5"], ["mpi585_2126", "SSP5-8.5"]]],
+  ["Future 2095–2100", [["fut245_9600", "SSP2-4.5"], ["fut585_9600", "SSP5-8.5"]]],
+  ["Change: 2095–2100 minus 2021–26", [["change_ssp245", "SSP2-4.5"], ["change_ssp585", "SSP5-8.5"]]],
+];
+// single maps without the five variables: [group, [[id, label, image file, window title]]]
+const SOIL_DIR = "img/";
+const NDVI_DIR = "img/";
+const BASE = [
+  ["Base map", [
+    ["empty__map", "Empty map", "img/empty__map.webp", "Empty map · hillshade, contours, glaciers"],
+  ]],
+];
+const EXTRA = [
+  ["NDVI (Sentinel-2)", [
+    ["ndvi__current", "2022–24",  NDVI_DIR + "ndvi_current_S2.webp", "NDVI · 2022–24"],
+    ["ndvi__half",    "SSP2-4.5", NDVI_DIR + "ndvi_future_half_change_S2_plus_half_trend.webp", "NDVI · SSP2-4.5 (½ trend)"],
+    ["ndvi__full",    "SSP5-8.5", NDVI_DIR + "ndvi_future_S2_plus_trend.webp", "NDVI · SSP5-8.5 (full trend)"],
+  ]],
+  ["Soil", [
+    ["soil__carbon_cur",    "Carbon, current",  SOIL_DIR + "cur__soil_carbon.webp",    "Soil carbon · current"],
+    ["soil__carbon_ssp245", "Carbon, SSP2-4.5", SOIL_DIR + "fut245__soil_carbon.webp", "Soil carbon · SSP2-4.5"],
+    ["soil__carbon_ssp585", "Carbon, SSP5-8.5", SOIL_DIR + "fut585__soil_carbon.webp", "Soil carbon · SSP5-8.5"],
+  ]],
+];
+// snow maps live in another folder: file name = snow_<set>__<variable>.png
+const SNOW_DIR = "img/";
+const SNOW_VARS = [["snowcover1_5", "1 Jan – 31 May", "Snow cover duration, 1 Jan – 31 May (days)"],
+                   ["snowcover1_7", "1 Jan – 31 Jul", "Snow cover duration, 1 Jan – 31 Jul (days)"]];
+const SNOW_GROUPS = [
+  ["Modelled from observed weather, 2021–25", [["snow_obs", "2021–25 mean"]]],
+  ["Climate model, 2021–25", [["snow_mpi245", "SSP2-4.5"], ["snow_mpi585", "SSP5-8.5"]]],
+  ["Future 2096–2100",       [["snow_fut245", "SSP2-4.5"], ["snow_fut585", "SSP5-8.5"]]],
+  ["Change: 2096–2100 minus 2021–25", [["snow_change_ssp245", "SSP2-4.5"], ["snow_change_ssp585", "SSP5-8.5"]]],
+];
+const IW = 2400, IH = 2500;               // figure shape (width : height); any resolution with this shape works
+// areas as [left, top, right, bottom] fractions of the figure
+const AREAS = {
+  "Whole figure": [0, 0, 1, 1],
+  "Overview map": [0, .055, .665, .94],
+  "Histogram":    [0, .09, .32, .35],
+  "Schrankogel":  [.668, .008, .942, .325],
+  "Brunnenkogel": [.668, .341, .998, .659],
+  "Vent":         [.668, .674, .998, .992],
+};
+// -----------------------------------------------------------------------------------------
+
+const $ = s => document.querySelector(s);
+const grid = $("#grid");
+const DATASETS = GROUPS.flatMap(([g, list]) => list.map(([id, label]) => ({ id, label: g + " · " + label })));
+const wins = new Map();                    // key -> {el, view, img, state}
+let shared = { z: 1, cx: .5, cy: .5 };     // zoom relative to "fit", centre as fraction of figure
+const synced = () => $("#sync").checked;
+const stateOf = w => synced() ? shared : w.state;
+
+function el(tag, props = {}, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+}
+
+// ---- selection matrix ----
+const matrix = $("#matrix");
+function singleRows(groups) {
+  for (const [group, list] of groups) {
+    matrix.append(el("tr", { className: "group" }, el("td", { colSpan: VARS.length + 1, textContent: group })));
+    for (const [key, label, , title] of list) {
+      const b = el("button", { className: "cell", title, onclick: () => toggle(key) });
+      b.dataset.key = key;
+      matrix.append(el("tr", {},
+        el("td", { className: "name" }, el("button", { textContent: label, onclick: () => toggle(key) })),
+        el("td", { colSpan: VARS.length }, b)));
+    }
+  }
+}
+singleRows(BASE);
+matrix.append(el("tr", {}, el("th"), ...VARS.map(([v, short, long]) =>
+  el("th", {}, el("button", { textContent: short, title: long, onclick: () => openColumn(v) })))));
+for (const [group, list] of GROUPS) {
+  matrix.append(el("tr", { className: "group" }, el("td", { colSpan: VARS.length + 1, textContent: group })));
+  for (const [d, label] of list) {
+    matrix.append(el("tr", {},
+      el("td", { className: "name" }, el("button", { textContent: label, onclick: () => openMany(VARS.map(([v]) => d + "__" + v)) })),
+      ...VARS.map(([v, , long]) => {
+        const b = el("button", { className: "cell", title: group + " · " + label + " · " + long, onclick: () => toggle(d + "__" + v) });
+        b.dataset.key = d + "__" + v;
+        return el("td", {}, b);
+      })));
+  }
+}
+singleRows(EXTRA);
+const SINGLE = new Map([...BASE, ...EXTRA].flatMap(([, list]) => list.map(([key, , src, title]) => [key, { src, title }])));
+// snow table (two variables)
+const snowTable = el("table", { style: "margin-top:10px" });
+const snowOpen = v => { const used = [...new Set([...wins.keys()].filter(k => k.startsWith("snow_")).map(k => k.split("__")[0]))];
+  openMany((used.length ? used : ["snow_mpi245"]).map(d => d + "__" + v)); };
+snowTable.append(el("tr", {}, el("th"), ...SNOW_VARS.map(([v, short, long]) =>
+  el("th", {}, el("button", { textContent: short, title: long, onclick: () => snowOpen(v) })))));
+for (const [group, list] of SNOW_GROUPS) {
+  snowTable.append(el("tr", { className: "group" }, el("td", { colSpan: SNOW_VARS.length + 1, textContent: "Snow · " + group })));
+  for (const [d, label] of list) {
+    snowTable.append(el("tr", {},
+      el("td", { className: "name" }, el("button", { textContent: label, onclick: () => openMany(SNOW_VARS.map(([v]) => d + "__" + v)) })),
+      ...SNOW_VARS.map(([v, , long]) => {
+        const key = d + "__" + v, title = "Snow · " + group + " · " + label + " · " + long;
+        SINGLE.set(key, { src: SNOW_DIR + key + ".webp", title: "Snow · " + label + " · " + group.split(",")[0].split(":")[0] + " · " + SNOW_VARS.find(x => x[0] === v)[1] });
+        const b = el("button", { className: "cell", title, onclick: () => toggle(key) });
+        b.dataset.key = key;
+        return el("td", {}, b);
+      })));
+  }
+}
+matrix.after(snowTable);
+function info(key) {                       // window title and image file for a key
+  if (SINGLE.has(key)) return SINGLE.get(key);
+  const [d, v] = key.split("__");
+  return { title: DATASETS.find(x => x.id === d).label + " · " + VARS.find(x => x[0] === v)[1], src: "img/" + key + ".webp" };
+}
+function openColumn(v) {
+  const used = [...new Set([...wins.keys()].filter(k => !SINGLE.has(k)).map(k => k.split("__")[0]))];
+  openMany((used.length ? used : ["obsmod_2126"]).map(d => d + "__" + v));
+}
+
+// ---- windows ----
+function openMany(keys) { keys.forEach(k => wins.has(k) || open(k)); refresh(); }
+function toggle(key) { wins.has(key) ? close(key) : open(key); refresh(); }
+function close(key) { wins.get(key).el.remove(); wins.delete(key); }
+
+function open(key) {
+  const { title, src } = info(key);
+  const img = el("img", { src, alt: title, draggable: false });
+  const view = el("div", { className: "view" }, img);
+  const bar = el("div", { className: "title", draggable: true },
+    el("span", { textContent: title, title }),
+    el("button", { textContent: "↗", title: "Open in a separate browser window", onclick: () => window.open(src, "_blank", "popup,width=900,height=950") }),
+    el("button", { textContent: "✕", title: "Close", onclick: () => { close(key); refresh(); } }));
+  const win = el("div", { className: "win" }, bar, view);
+  const w = { el: win, view, img, state: { ...shared } };
+  wins.set(key, w);
+  grid.append(win);
+  img.onload = () => draw(w);
+  img.onerror = () => view.replaceChildren(el("div", { className: "missing", textContent: "File not found: " + src }));
+
+  view.addEventListener("wheel", e => {
+    e.preventDefault();
+    const s = stateOf(w), r = view.getBoundingClientRect();
+    const mx = e.clientX - r.left - r.width / 2, my = e.clientY - r.top - r.height / 2;
+    const k0 = fit(view) * s.z;
+    const z = Math.min(20, Math.max(1, s.z * Math.exp(-e.deltaY * .0015)));
+    const k1 = fit(view) * z;
+    s.cx += mx / (IW * k0) - mx / (IW * k1);   // keep the point under the cursor fixed
+    s.cy += my / (IH * k0) - my / (IH * k1);
+    s.z = z;
+    redraw(w);
+  }, { passive: false });
+  view.addEventListener("pointerdown", e => {
+    view.setPointerCapture(e.pointerId);
+    view.classList.add("drag");
+    let x = e.clientX, y = e.clientY;
+    view.onpointermove = m => {
+      const s = stateOf(w), k = fit(view) * s.z;
+      s.cx -= (m.clientX - x) / (IW * k);
+      s.cy -= (m.clientY - y) / (IH * k);
+      x = m.clientX; y = m.clientY;
+      redraw(w);
+    };
+    view.onpointerup = view.onpointercancel = () => { view.onpointermove = null; view.classList.remove("drag"); };
+  });
+  view.addEventListener("dblclick", () => { Object.assign(stateOf(w), { z: 1, cx: .5, cy: .5 }); redraw(w); });
+
+  // reorder by dragging the title bar
+  bar.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", key));
+  win.addEventListener("dragover", e => { e.preventDefault(); win.classList.add("over"); });
+  win.addEventListener("dragleave", () => win.classList.remove("over"));
+  win.addEventListener("drop", e => {
+    e.preventDefault();
+    win.classList.remove("over");
+    const from = wins.get(e.dataTransfer.getData("text/plain"));
+    if (!from || from === w) return;
+    const items = [...grid.children];
+    items.indexOf(from.el) < items.indexOf(win) ? win.after(from.el) : win.before(from.el);
+  });
+}
+
+// ---- drawing and layout ----
+const fit = view => Math.min(view.clientWidth / IW, view.clientHeight / IH) || .1;
+function draw(w) {
+  const s = stateOf(w), k = fit(w.view) * s.z;
+  // size the image itself (not scale()), so large figures stay sharp when zoomed
+  w.img.style.width = IW * k + "px";
+  w.img.style.transform = `translate(${w.view.clientWidth / 2 - s.cx * IW * k}px, ${w.view.clientHeight / 2 - s.cy * IH * k}px)`;
+}
+function redraw(w) { synced() ? wins.forEach(draw) : draw(w); }
+
+function layout() {
+  const n = wins.size;
+  if (!n) return;
+  const W = grid.clientWidth - 12, H = grid.clientHeight - 12, head = 28, gap = 6;
+  let cols = +$("#cols").value, rowH;
+  if (cols) {
+    const cw = (W - gap * (cols - 1)) / cols;
+    rowH = Math.min(H, cw * IH / IW + head);
+  } else {                                   // pick the column count that shows the maps largest
+    let best = -1;
+    for (let c = 1; c <= n; c++) {
+      const r = Math.ceil(n / c);
+      const cw = (W - gap * (c - 1)) / c, ch = (H - gap * (r - 1)) / r;
+      const k = Math.min(cw / IW, (ch - head) / IH);
+      if (k > best) { best = k; cols = c; rowH = ch; }
+    }
+    rowH = Math.max(rowH, 220);
+  }
+  grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+  grid.style.gridAutoRows = Math.floor(rowH) + "px";
+  wins.forEach(draw);
+}
+function refresh() {
+  document.querySelectorAll(".cell").forEach(b => b.classList.toggle("on", wins.has(b.dataset.key)));
+  $("#empty")?.remove();
+  if (!wins.size) grid.append(el("div", { id: "empty", textContent: "No map open. Click a square in the panel on the left." }));
+  layout();
+}
+
+// ---- toolbar ----
+for (const [name, [l, t, r, b]] of Object.entries(AREAS)) {
+  $("#areas").append(el("button", { textContent: name, onclick: () => {
+    wins.forEach(w => {
+      const f = fit(w.view);
+      const z = Math.max(1, Math.min(w.view.clientWidth / ((r - l) * IW), w.view.clientHeight / ((b - t) * IH)) / f);
+      Object.assign(stateOf(w), name === "Whole figure" ? { z: 1, cx: .5, cy: .5 } : { z, cx: (l + r) / 2, cy: (t + b) / 2 });
+    });
+    wins.forEach(draw);
+  } }), " ");
+}
+$("#cols").onchange = layout;
+$("#sync").onchange = () => {
+  if (synced()) shared = { ...(wins.values().next().value?.state ?? shared) };
+  else wins.forEach(w => w.state = { ...shared });
+  wins.forEach(draw);
+};
+$("#clear").onclick = () => { [...wins.keys()].forEach(close); shared = { z: 1, cx: .5, cy: .5 }; refresh(); };
+$("#side").onclick = () => { document.body.classList.toggle("hidden-side"); layout(); };
+window.addEventListener("resize", layout);
+refresh();
+</script>
+</body>
+</html>
